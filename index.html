@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snack &amp; Moi</title><meta name="robots" content="noindex">
+<style>body{font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#333}a{color:#1d7a4f}</style></head>
+<body><p id="m">Ouverture de la fiche produit…</p>
+<script>
+// QR des étiquettes Snack & Moi : ?<réf>.<lot> → page composition du produit
+(async()=>{const q=decodeURIComponent(location.search.slice(1)),i=q.lastIndexOf('.'),ref=i>0?q.slice(0,i):q;
+ const DEF='https://snack-et-moi.fr/';let url=DEF;
+ try{const m=await (await fetch('map.json',{cache:'no-cache'})).json();url=m[ref]||m[ref.toLowerCase()]||DEF}catch(e){}
+ document.getElementById('m').innerHTML='Si la page ne s\u2019ouvre pas : <a href="'+url+'">fiche produit</a>';
+ location.replace(url)})();
+</script></body></html>
